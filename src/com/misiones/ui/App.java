@@ -13,6 +13,8 @@ import com.misiones.servicio.ExportadorMisionesTxt;
 import com.misiones.servicio.MisionServicio;
 import com.misiones.validacion.MisionValidador;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
@@ -45,10 +47,12 @@ public class App extends Application {
         }
 
         Exportador<Mision> exportador = new ExportadorMisionesTxt();
-        VentanaPrincipal principal = new VentanaPrincipal(servicio, exportador, ARCHIVO_ALTO_PRESUPUESTO, agencias);
+        FXMLLoader loader = Vistas.cargar("VentanaPrincipal.fxml");
+        VentanaPrincipalController principal = loader.getController();
+        principal.inicializar(servicio, exportador, ARCHIVO_ALTO_PRESUPUESTO, agencias);
 
         escenario.setTitle("Sistema de Gestión de Misiones Espaciales");
-        escenario.setScene(new Scene(principal.crearVista(), 1200, 560));
+        escenario.setScene(new Scene((Parent) loader.getRoot()));
         escenario.setOnCloseRequest(e -> principal.guardar(false));
         escenario.show();
     }

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="560.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.misiones.ui.VentanaPrincipalController">
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+   <left>
+      <VBox prefWidth="340.0" spacing="15.0" BorderPane.alignment="TOP_LEFT">
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+         <children>
+            <GridPane hgap="8.0" vgap="8.0">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="-Infinity" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <children>
+                  <Label text="ID misión:" GridPane.rowIndex="0" />
+                  <TextField fx:id="txtId" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <Label text="Nombre:" GridPane.rowIndex="1" />
+                  <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Destino:" GridPane.rowIndex="2" />
+                  <TextField fx:id="txtDestino" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label text="Presupuesto (USD):" GridPane.rowIndex="3" />
+                  <TextField fx:id="txtPresupuesto" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Label text="Duración (días):" GridPane.rowIndex="4" />
+                  <TextField fx:id="txtDuracion" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <Label text="Agencia:" GridPane.rowIndex="5" />
+                  <ComboBox fx:id="cmbAgencia" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <Label text="Tipo de misión:" GridPane.rowIndex="6" />
+                  <ComboBox fx:id="cmbTipo" maxWidth="1.7976931348623157E308" onAction="#actualizarCamposEspecificos" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                     <items>
+                        <FXCollections fx:factory="observableArrayList">
+                           <String fx:value="Tripulada" />
+                           <String fx:value="No tripulada" />
+                        </FXCollections>
+                     </items>
+                  </ComboBox>
+                  <Label fx:id="lblEspecifico" text="Astronautas:" GridPane.rowIndex="7" />
+                  <TextField fx:id="txtAstronautas" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                  <ComboBox fx:id="cmbDispositivo" managed="false" maxWidth="1.7976931348623157E308" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+               </children>
+            </GridPane>
+            <HBox spacing="8.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#agregar" text="Agregar" />
+                  <Button mnemonicParsing="false" onAction="#modificar" text="Modificar" />
+                  <Button mnemonicParsing="false" onAction="#eliminar" text="Eliminar" />
+                  <Button mnemonicParsing="false" onAction="#limpiarFormulario" text="Limpiar" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <TableView fx:id="tabla" BorderPane.alignment="CENTER">
+         <columns>
+            <TableColumn fx:id="colId" text="ID" />
+            <TableColumn fx:id="colTipo" text="Tipo" />
+            <TableColumn fx:id="colNombre" text="Nombre" />
+            <TableColumn fx:id="colDestino" text="Destino" />
+            <TableColumn fx:id="colPresupuesto" text="Presupuesto (USD)" />
+            <TableColumn fx:id="colDuracion" text="Duración (días)" />
+            <TableColumn fx:id="colAgencia" text="Agencia" />
+            <TableColumn fx:id="colDetalle" text="Detalle" />
+         </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+         <BorderPane.margin>
+            <Insets left="10.0" />
+         </BorderPane.margin>
+      </TableView>
+   </center>
+   <bottom>
+      <HBox spacing="10.0" BorderPane.alignment="CENTER_LEFT">
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+         <children>
+            <Button mnemonicParsing="false" onAction="#guardarConAviso" text="Guardar misiones" />
+            <Button mnemonicParsing="false" onAction="#exportar" text="Exportar misiones de alto presupuesto" />
+            <Button mnemonicParsing="false" onAction="#verAltoPresupuesto" text="Ver misiones de alto presupuesto" />
+            <Button mnemonicParsing="false" onAction="#verPresupuestoTotal" text="Ver presupuesto total" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
