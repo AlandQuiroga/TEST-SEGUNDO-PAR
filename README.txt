@@ -1,23 +1,21 @@
 Proyecto Ant de NetBeans: File > Open Project > carpeta MisionesEspaciales.
-Clase principal: com.misiones.Main
-Requiere JavaFX (ver instrucciones en el chat).
+Clase principal: controlador.MainApp
+Requiere JavaFX (agregar los .jar de javafx-sdk/lib en Libraries y en
+Run > VM Options: --module-path "ruta/javafx-sdk/lib" --add-modules javafx.controls,javafx.fxml).
 
-Interfaz gráfica con FXML (Scene Builder)
------------------------------------------
-Las ventanas ya no se arman con código: están definidas en archivos FXML
-que se pueden abrir y editar visualmente con Scene Builder.
+Estructura
+----------
+  src/entidades      -> Agencia, MisionEspecial (abstracta), MisionTripulada,
+                        MisionNoTripulada, TipoDispositivo
+  src/controlador    -> MainApp, ControladorMisiones, vista_misiones.fxml
+  src/persistencia   -> CargadorAgencias (lee agencias.json),
+                        GestorMisiones (guarda en misiones.bin)
+  src/excepciones    -> MisionExistenteException
 
-  src/com/misiones/ui/VentanaPrincipal.fxml          -> VentanaPrincipalController
-  src/com/misiones/ui/VentanaPresupuestoTotal.fxml   -> VentanaPresupuestoTotalController
-  src/com/misiones/ui/VentanaTexto.fxml              -> VentanaTextoController
+Archivos (en la carpeta del proyecto)
+-------------------------------------
+  agencias.json                   -> agencias que se cargan en el combo
+  misiones.bin                    -> se guarda en cada alta / modificación / baja
+  misiones_alto_presupuesto.txt   -> misiones de más de 100 millones USD
 
-Para editarlas desde NetBeans: Tools > Options > Java > JavaFX y en
-"Scene Builder Home" seleccionar la carpeta de instalación de Scene Builder.
-Luego, clic derecho sobre el .fxml > Open (se abre en Scene Builder).
-
-Si se agregan controles nuevos en Scene Builder, asignarles un fx:id
-(panel "Code") y declarar el campo con @FXML en el controlador.
-Los botones llaman a los métodos del controlador mediante "On Action" (#metodo).
-
-Al compilar con Ant los .fxml se copian junto a las clases, porque
-build.classes.excludes sólo excluye **/*.java y **/*.form.
+La vista vista_misiones.fxml se puede abrir con Scene Builder.

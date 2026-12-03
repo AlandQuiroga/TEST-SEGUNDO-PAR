@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="controlador.ControladorMisiones" spacing="8" style="-fx-padding: 15;">
+    <fx:define><ToggleGroup fx:id="tipo"/></fx:define>
+    <Label text="Gestión de misiones espaciales" style="-fx-font-size: 20;"/>
+    <HBox spacing="8"><TextField fx:id="id" promptText="ID misión"/><TextField fx:id="nombre" promptText="Nombre"/><TextField fx:id="destino" promptText="Destino"/></HBox>
+    <HBox spacing="8"><TextField fx:id="presupuesto" promptText="Presupuesto (millones USD)"/><TextField fx:id="duracion" promptText="Duración (días)"/><ComboBox fx:id="agencia" promptText="Agencia"/></HBox>
+    <HBox spacing="8"><RadioButton fx:id="tripulada" text="Tripulada" selected="true" toggleGroup="$tipo" onAction="#cambiarTipo"/><RadioButton fx:id="noTripulada" text="No tripulada" toggleGroup="$tipo" onAction="#cambiarTipo"/></HBox>
+    <HBox spacing="8"><TextField fx:id="astronautas" promptText="Cantidad de astronautas"/><ComboBox fx:id="dispositivo" promptText="Dispositivo"/></HBox>
+    <HBox spacing="8"><Button text="Agregar" onAction="#agregar"/><Button text="Modificar" onAction="#modificar"/><Button text="Eliminar" onAction="#eliminar"/><Button text="Nuevo / Limpiar" onAction="#limpiar"/></HBox>
+    <Label text="Seleccioná una misión para ver sus datos o modificarla"/>
+    <ListView fx:id="lista" onMouseClicked="#seleccionar" onKeyReleased="#seleccionar" VBox.vgrow="ALWAYS"/>
+    <HBox spacing="8"><Button text="Exportar misiones de alto presupuesto" onAction="#exportar"/><Button text="Ver misiones de alto presupuesto" onAction="#verAltoPresupuesto"/><Button text="Ver presupuesto total" onAction="#verTotal"/></HBox>
+</VBox>
